@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Log Collector</title>
+</head>
+<body>
+    <h1>Audit Log Collector</h1>
+    <ul>
+        <li><a href="/logs">View Audit Logs</a></li>
+    </ul>
+
+    <h2>Submit a Test Event</h2>
+    <!-- For demoing ingestion from another service -->
+    <form action="/ingest" method="POST">
+        <div>
+            <label for="event">Event:</label><br>
+            <input type="text" id="event" name="event" required>
+        </div>
+        <br>
+        <div>
+            <input type="submit" value="Submit Event">
+        </div>
+    </form>
+</body>
+</html>

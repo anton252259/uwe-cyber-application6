@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs</title>
+</head>
+<body>
+    <h1>Audit Logs</h1>
+
+    <ul>
+        {% for entry in entries %}
+            <li>{{ entry }}</li>
+        {% else %}
+            <li>No audit events recorded yet.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>
