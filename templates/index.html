@@ -6,22 +6,25 @@
     <title>Audit Log Collector</title>
 </head>
 <body>
+    {% if session.get('user') %}
+        <p>Signed in as {{ session.get('user') }}</p>
+        <form method="POST" action="/logout"><input type="submit" value="Log out"></form>
+    {% else %}
+        <p><a href="/login">Admin login</a></p>
+    {% endif %}
     <h1>Audit Log Collector</h1>
     <ul>
         <li><a href="/logs">View Audit Logs</a></li>
     </ul>
 
     <h2>Submit a Test Event</h2>
-    <!-- For demoing ingestion from another service -->
     <form action="/ingest" method="POST">
         <div>
             <label for="event">Event:</label><br>
             <input type="text" id="event" name="event" required>
         </div>
         <br>
-        <div>
-            <input type="submit" value="Submit Event">
-        </div>
+        <input type="submit" value="Submit Event">
     </form>
 </body>
 </html>

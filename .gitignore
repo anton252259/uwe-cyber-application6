@@ -1,0 +1,8 @@
+certs/
+certs_backup/
+.env
+jar.txt
+*.log
+logs/
+__pycache__/
+testssl.sh/

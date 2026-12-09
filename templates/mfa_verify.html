@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Verification</title>
+</head>
+<body>
+    <h1>Two-Factor Authentication</h1>
+    <p>Enter the 6-digit code from your authenticator app for <strong>{{ user }}</strong>.</p>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <form method="POST" action="/mfa/verify">
+        <div>
+            <label for="code">6-Digit Code:</label><br>
+            <input type="text" id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+        </div>
+        <br>
+        <input type="submit" value="Verify Code">
+    </form>
+    <p><a href="/login">Back to Login</a></p>
+</body>
+</html>

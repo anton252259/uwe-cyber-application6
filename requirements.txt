@@ -1,1 +1,4 @@
-flask
+flask==3.0.3
+werkzeug==3.0.3
+pyotp==2.9.0
+qrcode[pil]==8.0

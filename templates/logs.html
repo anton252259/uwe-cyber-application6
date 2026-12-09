@@ -6,16 +6,24 @@
     <title>Audit Logs</title>
 </head>
 <body>
+    <p>Signed in as {{ session.get('user') }}</p>
     <h1>Audit Logs</h1>
-
-    <ul>
-        {% for entry in entries %}
-            <li>{{ entry }}</li>
+    {% if skipped %}<p>{{ skipped }} corrupted line(s) skipped.</p>{% endif %}
+    <table border="1" cellpadding="4">
+        <tr><th>Timestamp (UTC)</th><th>Actor</th><th>Source IP</th><th>Event Type</th><th>Outcome</th><th>Message</th></tr>
+        {% for e in entries %}
+        <tr>
+            <td>{{ e.get('timestamp', '') }}</td>
+            <td>{{ e.get('actor', '') }}</td>
+            <td>{{ e.get('source_ip', '') }}</td>
+            <td>{{ e.get('event_type', '') }}</td>
+            <td>{{ e.get('outcome', '') }}</td>
+            <td>{{ e.get('message', '') }}</td>
+        </tr>
         {% else %}
-            <li>No audit events recorded yet.</li>
+        <tr><td colspan="6">No audit events recorded yet.</td></tr>
         {% endfor %}
-    </ul>
-
+    </table>
     <p><a href="/">Back to Home</a></p>
 </body>
 </html>

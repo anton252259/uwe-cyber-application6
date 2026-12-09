@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA QR Code Setup</title>
+</head>
+<body>
+    <h1>Set Up Two-Factor Authentication (TOTP)</h1>
+    <p>Account: <strong>{{ user }}</strong></p>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <p>1. Scan this QR code with Google Authenticator, Microsoft Authenticator, or Authy:</p>
+    <img src="{{ qr_uri }}" alt="TOTP QR Code">
+    <p>Manual setup key: <code>{{ secret }}</code></p>
+    <form method="POST" action="/mfa/setup">
+        <div>
+            <label for="code">2. Enter the 6-digit code from your app to complete setup:</label><br>
+            <input type="text" id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+        </div>
+        <br>
+        <input type="submit" value="Verify & Complete Login">
+    </form>
+    <p><a href="/login">Back to Login</a></p>
+</body>
+</html>
